@@ -5,15 +5,23 @@
 <style>
   body { margin:0; padding:12px; font-family:sans-serif; background:#eef2f5; }
   .card { background:#fff; padding:14px; border-radius:14px; box-shadow:0 2px 8px rgba(0,0,0,0.08); margin-bottom:10px; }
-  select, input { width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; font-size:16px; box-sizing:border-box; margin-bottom:8px; }
+  select, input[type="text"], input[type="number"] { width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; font-size:16px; box-sizing:border-box; margin-bottom:8px; }
   .row { display:flex; gap:8px; }
   button { flex:1; padding:12px; border:none; border-radius:10px; color:#fff; font-weight:bold; font-size:15px; cursor:pointer; }
   #btnSolve { background:#7c3aed; }
   #btnStep { background:#059669; }
   #btnReset { background:#dc2626; max-width:75px; }
-  #explainBox { background:#fef3c7; color:#92400e; padding:10px 12px; border-radius:8px; font-weight:bold; margin:10px 0; }
-  #paper { background:#fff; border-radius:12px; padding:18px; min-height:360px; border-left:3px solid #f87171; background-image:repeating-linear-gradient(transparent, transparent 29px, #e2e8f0 30px); line-height:30px; font-family:monospace; font-size:17px; display:flex; flex-direction:column; align-items:center; text-align:left; }
-  #paper > div, #paper pre { margin:0 auto; text-align:left; width:fit-content; }
+  #explainBox { background:#fef3c7; color:#92400e; padding:10px 12px; border-radius:8px; font-weight:bold; margin:8px 0; }
+  #themeBar { display:flex; gap:6px; align-items:center; justify-content:space-between; margin:8px 0; flex-wrap:wrap; }
+  .t-btn { flex:1; padding:6px 8px; border-radius:20px; border:1px solid #cbd5e1; font-size:12px; font-weight:bold; cursor:pointer; text-align:center; white-space:nowrap; }
+  #paper {
+    background-color:#ffffff; color:#1e293b; border-radius:12px; padding:18px 12px;
+    min-height:360px; border-left:3px solid #f87171;
+    background-image:repeating-linear-gradient(transparent, transparent 29px, rgba(148,163,184,0.3) 30px);
+    line-height:30px; font-family:monospace; font-size:17px; font-weight:bold;
+    text-align:center; display:flex; flex-direction:column; align-items:center;
+  }
+  #paper * { text-align:center !important; margin-left:auto !important; margin-right:auto !important; }
 </style>
 </head>
 <body>
