@@ -74,7 +74,7 @@ function genOffline(mode, n1, n2) {
     return [{ text: `  ${toBn(n1)}\n${mode==='add'?'+':'-'} ${toBn(n2)}\n-------\n  ${toBn(ans)}`, msg: `উত্তর = ${toBn(ans)}` }];
   }
   if (mode === 'mul') {
-    let steps = [{ text: `  ${toBn(n1)}\n× ${toBn(n2)}\n--------`, msg: "গুণ শুরু" }];
+    let steps = [{ text: `${toBn(n1.padStart(10))}\n×${toBn(n2.padStart(9))}\n----------`, msg: "গুণ শুরু" }];
     let s2 = String(Math.floor(Math.abs(b)));
     let partials = [];
     for (let i = s2.length - 1; i >= 0; i--) {
@@ -83,10 +83,10 @@ function genOffline(mode, n1, n2) {
       let shift = s2.length - 1 - i;
       let line = toBn(p) + (shift > 0 ? "×".repeat(shift) : "");
       partials.push(line);
-      steps.push({ text: "  " + line, msg: `${toBn(d)} দিয়ে গুণ` });
+      steps.push({ text: toBn(line.padStart(10)), msg: `${toBn(d)} দিয়ে গুণ` });
     }
     if (partials.length > 1) {
-      steps.push({ text: "--------\n  " + toBn(+(a*b).toFixed(4)), msg: "সবগুলো যোগ করে গুণফল" });
+      steps.push({ text: `----------\n${toBn(String(+(a*b).toFixed(4)).padStart(10))}`, msg: "সবগুলো যোগ করে গুণফল" });
     } else {
       steps[steps.length - 1].msg = "গুণ সম্পন্ন";
     }
