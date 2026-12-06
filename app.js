@@ -70,25 +70,35 @@ function genOffline(mode, n1, n2) {
   if (mode === 'add' || mode === 'sub') {
     let p1 = n1.split('.'), p2 = n2.split('.'), dec = Math.max((p1[1]||'').length, (p2[1]||'').length);
     let r = (mode === 'add') ? (BigInt(p1[0]+(p1[1]||'').padEnd(dec,'0')) + BigInt(p2[0]+(p2[1]||'').padEnd(dec,'0'))) : (BigInt(p1[0]+(p1[1]||'').padEnd(dec,'0')) - BigInt(p2[0]+(p2[1]||'').padEnd(dec,'0')));
-    let s = r.toString().padStart(dec+1, '0'), ans = dec > 0 ? s.slice(0,-dec)+'.'+s.slice(-dec) : s;
-    return [{ text: `  ${toBn(n1)}\n${mode==='add'?'+':'-'} ${toBn(n2)}\n-------\n  ${toBn(ans)}`, msg: `উত্তর = ${toBn(ans)}` }];
+    let st = r.toString().padStart(dec+1, '0'), ans = dec > 0 ? st.slice(0,-dec)+'.'+st.slice(-dec) : st;
+    let w = Math.max(n1.length, n2.length, ans.length) + 2;
+    let l1 = toBn(n1.padStart(w)), l2 = (mode==='add'?'+':'-') + toBn(n2.padStart(w-1)), dash = "-".repeat(w);
+    let steps = [{ text: `${l1}\n${l2}\n${dash}`, msg: "ডানদিক (এককের ঘর) থেকে শুরু" }];
+    for (let k = 1; k <= ans.length; k++) {
+      let part = " ".repeat(w - k) + ans.slice(-k);
+      steps.push({ text: `${l1}\n${l2}\n${dash}\n${toBn(part)}`, msg: `ডানদিক থেকে ${toBn(k)} নম্বর ঘর সমাধান` });
+    }
+    steps[steps.length-1].msg = `উত্তর = ${toBn(ans)}`;
+    return steps;
   }
   if (mode === 'mul') {
-    let steps = [{ text: `${toBn(n1.padStart(10))}\n×${toBn(n2.padStart(9))}\n----------`, msg: "গুণ শুরু" }];
-    let s2 = String(Math.floor(Math.abs(b)));
-    let partials = [];
+    let ansStr = String(+(a * b).toFixed(4)), s2 = String(Math.floor(Math.abs(b)));
+    let w = Math.max(n1.length, n2.length + 2, ansStr.length) + 1;
+    let l1 = toBn(n1.padStart(w)), l2 = "×" + toBn(n2.padStart(w - 1)), dash = "-".repeat(w);
+    let steps = [{ text: `${l1}\n${l2}\n${dash}`, msg: "ডানদিক (এককের ঘর) থেকে গুণ শুরু" }];
+    let acc = `${l1}\n${l2}\n${dash}`;
     for (let i = s2.length - 1; i >= 0; i--) {
-      let d = parseInt(s2[i]);
-      let p = Math.round(Math.abs(a) * d * 10000) / 10000;
+      let d = parseInt(s2[i]), p = Math.round(Math.abs(a) * d * 10000) / 10000;
       let shift = s2.length - 1 - i;
-      let line = toBn(p) + (shift > 0 ? "×".repeat(shift) : "");
-      partials.push(line);
-      steps.push({ text: toBn(line.padStart(10)), msg: `${toBn(d)} দিয়ে গুণ` });
+      let raw = String(p) + (shift > 0 ? "×".repeat(shift) : "");
+      acc += "\n" + toBn(raw.padStart(w));
+      steps.push({ text: acc, msg: `ডানদিকের ${toBn(d)} দিয়ে গুণ` });
     }
-    if (partials.length > 1) {
-      steps.push({ text: `----------\n${toBn(String(+(a*b).toFixed(4)).padStart(10))}`, msg: "সবগুলো যোগ করে গুণফল" });
+    if (s2.length > 1) {
+      acc += `\n${dash}\n${toBn(ansStr.padStart(w))}`;
+      steps.push({ text: acc, msg: "ডানদিক থেকে যোগ করে চূড়ান্ত গুণফল" });
     } else {
-      steps[steps.length - 1].msg = "গুণ সম্পন্ন";
+      steps[steps.length-1].msg = "গুণ সম্পন্ন";
     }
     return steps;
   }
