@@ -1,4 +1,5 @@
 let actIn=null;function pk(k){if(!actIn)actIn=document.getElementById("num1");if(k==="C")actIn.value="";else if(k==="D")actIn.value=actIn.value.slice(0,-1);else if(k!=="."||!actIn.value.includes("."))actIn.value+=k;}
+let actIn=null;function pk(k){if(!actIn)actIn=document.getElementById("num1");if(k==="C")actIn.value="";else if(k==="D")actIn.value=actIn.value.slice(0,-1);else if(k!=="."||!actIn.value.includes("."))actIn.value+=k;}
 
 let activeInput = null;
 window.addEventListener('DOMContentLoaded', () => { activeInput = document.getElementById('num1'); });
