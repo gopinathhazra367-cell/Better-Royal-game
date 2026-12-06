@@ -3,7 +3,9 @@ window.onload = () => {
   const savedKey = localStorage.getItem('gemini_key');
   if (savedKey) document.getElementById('apiKey').value = savedKey;
 };
-function toBn(s) { return s.toString().replace(/[0-9]/g, m => '০১২৩৪৫৬৭৮৯'[m]); }
+let isBn = true;
+function toggleLang() { isBn = !isBn; document.getElementById('langBtn').innerText = isBn ? '🌐 সংখ্যা: ১২৩' : '🌐 Digits: 123'; solveAction(); }
+function toBn(s) { return isBn ? s.toString().replace(/[0-9]/g, m => '০১২৩৪৫৬৭৮৯'[m]) : s.toString(); }
 function resetBoard() { stepsData = []; currentStepIdx = 0; document.getElementById('paper').innerHTML = ''; document.getElementById('explainBox').innerText = "প্রস্তুত! প্রশ্ন বা সংখ্যা দিয়ে শুরু করুন।"; }
 
 function updateInputs() {
