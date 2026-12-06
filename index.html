@@ -2,34 +2,67 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+
 <style>
+  * { box-sizing: border-box; }
   body { margin: 0; padding: 12px; font-family: sans-serif; background: #eef2f5; }
-  
-@keyframes pulseLogo {
-  0%   { transform: scale(0.85); }
-  50%  { transform: scale(1.12); }
-  100% { transform: scale(0.85); }
-}
-#splash {
-  position: fixed;
-  inset: 0;
-  background: #0f172a;
-  z-index: 99999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-#splash img {
-  width: 170px;
-  height: 170px;
-  border-radius: 36px;
-  object-fit: cover;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-  animation: pulseLogo 1.8s ease-in-out infinite;
-}
+  h1, h2, h3, .header, .title { text-align: center; font-size: 18px; margin: 4px 0 10px 0; color: #0f172a; }
+  select {
+    width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px;
+    font-size: 16px; background: #fff; margin-bottom: 8px; font-weight: bold;
+  }
+  .input-row, .inputs, .row-inputs {
+    display: flex !important; flex-direction: row !important; gap: 8px; width: 100%; margin-bottom: 8px;
+  }
+  input[type="text"], input[type="number"] {
+    width: 48%; display: inline-block; padding: 10px; border: 1px solid #cbd5e1;
+    border-radius: 10px; font-size: 16px; background: #fff; margin-bottom: 8px;
+  }
+  .btn-row, .buttons, .actions {
+    display: flex !important; flex-direction: row !important; gap: 6px; width: 100%; margin-bottom: 8px;
+  }
+  button {
+    padding: 11px 10px; border: none; border-radius: 10px; font-weight: bold;
+    font-size: 14px; cursor: pointer; color: #fff; background: #7c3aed;
+  }
+  button:nth-of-type(2) { background: #059669; }
+  button:nth-of-type(3) { background: #3b82f6; }
+  #themeBar {
+    display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important;
+    gap: 5px; align-items: center; justify-content: space-between; width: 100%; margin: 8px 0;
+  }
+  .t-btn {
+    flex: 1; padding: 7px 2px; border-radius: 18px; border: 1px solid #94a3b8;
+    font-size: 11px; font-weight: bold; cursor: pointer; text-align: center; white-space: nowrap;
+  }
+  #paper, .notebook, .paper, #notebook, .khata, #khata, div[id*="paper"], div[id*="out"], pre {
+    background-color: #ffffff; color: #1e293b; border-radius: 12px; padding: 18px 10px;
+    min-height: 360px; width: 100%; border-left: 3px solid #f87171;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    background-image: repeating-linear-gradient(transparent, transparent 29px, rgba(148,163,184,0.35) 30px);
+    line-height: 30px; font-family: monospace; font-size: 18px; font-weight: bold;
+    text-align: center !important;
+    display: flex !important; flex-direction: column !important; align-items: center !important;
+  }
+  #paper *, .notebook *, .paper *, #notebook *, .khata *, #khata *, div[id*="paper"] *, div[id*="out"] * {
+    text-align: center !important; margin-left: auto !important; margin-right: auto !important; width: 100%;
+  }
+  @keyframes pulseLogo {
+    0%   { transform: scale(0.85); }
+    50%  { transform: scale(1.12); }
+    100% { transform: scale(0.85); }
+  }
+  #splash {
+    position: fixed; inset: 0; background: #0f172a; z-index: 99999;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #splash img {
+    width: 170px; height: 170px; border-radius: 36px; object-fit: cover;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5); animation: pulseLogo 1.8s ease-in-out infinite;
+  }
 </style>
-
-
 </head>
 <body>
 <div id="splash">
