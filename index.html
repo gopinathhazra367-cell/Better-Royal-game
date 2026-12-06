@@ -3,8 +3,18 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
-  body { margin: 0; padding: 12px; font-family: sans-serif; background: #eef2f5; }
-  </style>
+  body { margin:0; padding:12px; font-family:sans-serif; background:#eef2f5; }
+  .card { background:#fff; padding:14px; border-radius:14px; box-shadow:0 2px 8px rgba(0,0,0,0.08); margin-bottom:10px; }
+  select, input { width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; font-size:16px; box-sizing:border-box; margin-bottom:8px; }
+  .row { display:flex; gap:8px; }
+  button { flex:1; padding:12px; border:none; border-radius:10px; color:#fff; font-weight:bold; font-size:15px; cursor:pointer; }
+  #btnSolve { background:#7c3aed; }
+  #btnStep { background:#059669; }
+  #btnReset { background:#dc2626; max-width:75px; }
+  #explainBox { background:#fef3c7; color:#92400e; padding:10px 12px; border-radius:8px; font-weight:bold; margin:10px 0; }
+  #paper { background:#fff; border-radius:12px; padding:18px; min-height:360px; border-left:3px solid #f87171; background-image:repeating-linear-gradient(transparent, transparent 29px, #e2e8f0 30px); line-height:30px; font-family:monospace; font-size:17px; display:flex; flex-direction:column; align-items:center; text-align:left; }
+  #paper > div, #paper pre { margin:0 auto; text-align:left; width:fit-content; }
+</style>
 </head>
 <body>
 
@@ -38,18 +48,18 @@
 </div>
 <div class="explain" id="explainBox">অনলাইন AI মোডে যেকোনো প্রশ্ন লিখে 'সমাধান করুন' চাপুন।</div>
 <div class="notebook-wrap">
-  <div class="watermark">Gopinath</div>
+  <div class="watermark"></div>
   <div class="notebook" id="paper"></div>
 </div>
 <script>
   (function runHackerSplash() {
     const lines = [
-      "> Initializing Gopinath Math Engine v5.0...",
+      "> Initializing Math Engine v5.0...",
       "> Loading Class-10 Geometry & Theorem Matrix...",
       "> Bypassing calculation limits [0x00FF41]...",
       "> Injecting High-Precision BigInt Core...",
       "> Connecting Neural AI Solver Module...",
-      "> Verifying Watermark: GOPINATH [OK]",
+      "> Verifying Watermark: [OK]",
       "> Compiling Canvas Diagram Renderer...",
       "> Access Granted! Launching Workspace..."
     ];
