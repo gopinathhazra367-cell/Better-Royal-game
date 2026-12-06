@@ -3,30 +3,82 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
-  body { margin:0; padding:12px; font-family:sans-serif; background:#eef2f5; }
-  .card { background:#fff; padding:14px; border-radius:14px; box-shadow:0 2px 8px rgba(0,0,0,0.08); margin-bottom:10px; }
-  select, input[type="text"], input[type="number"] { width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; font-size:16px; box-sizing:border-box; margin-bottom:8px; }
-  .row { display:flex; gap:8px; }
-  button { flex:1; padding:12px; border:none; border-radius:10px; color:#fff; font-weight:bold; font-size:15px; cursor:pointer; }
-  #btnSolve { background:#7c3aed; }
-  #btnStep { background:#059669; }
-  #btnReset { background:#dc2626; max-width:75px; }
-  #explainBox { background:#fef3c7; color:#92400e; padding:10px 12px; border-radius:8px; font-weight:bold; margin:8px 0; }
-  #themeBar { display:flex; gap:6px; align-items:center; justify-content:space-between; margin:8px 0; flex-wrap:wrap; }
-  .t-btn { flex:1; padding:6px 8px; border-radius:20px; border:1px solid #cbd5e1; font-size:12px; font-weight:bold; cursor:pointer; text-align:center; white-space:nowrap; }
-  #paper {
-    background-color:#ffffff; color:#1e293b; border-radius:12px; padding:18px 12px;
-    min-height:360px; border-left:3px solid #f87171;
-    background-image:repeating-linear-gradient(transparent, transparent 29px, rgba(148,163,184,0.3) 30px);
-    line-height:30px; font-family:monospace; font-size:17px; font-weight:bold;
-    text-align:center; display:flex; flex-direction:column; align-items:center;
+  body { margin: 0; padding: 12px; font-family: sans-serif; background: #eef2f5; }
+  /* ৫ সেকেন্ডের হ্যাকার স্প্ল্যাশ স্ক্রিন */
+  #splash {
+    position: fixed; inset: 0; background: #050a0e; z-index: 9999;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 20px; color: #00ff41; font-family: monospace;
   }
-  #paper * { text-align:center !important; margin-left:auto !important; margin-right:auto !important; }
+  #splash img {
+    width: 175px; height: 175px; border-radius: 36px;
+    box-shadow: 0 0 30px rgba(0, 255, 65, 0.55);
+    animation: pulseLogo 1.2s infinite alternate;
+  }
+  @keyframes pulseLogo { from { transform: scale(0.96); } to { transform: scale(1.04); } }
+  .hack-title { margin-top: 14px; font-size: 18px; font-weight: bold; letter-spacing: 2px; color: #00ff41; text-shadow: 0 0 8px #00ff41; }
+  #hackLog {
+    width: 100%; max-width: 340px; height: 135px; margin-top: 14px;
+    background: rgba(0, 25, 0, 0.75); border: 1px solid #00ff41; border-radius: 8px;
+    padding: 10px; font-size: 12px; line-height: 18px; overflow: hidden;
+    box-sizing: border-box; text-align: left;
+  }
+  .bar-wrap { width: 100%; max-width: 340px; height: 8px; background: #0f291e; border-radius: 6px; margin-top: 12px; overflow: hidden; border: 1px solid #00ff41; }
+  #barFill { width: 0%; height: 100%; background: #00ff41; transition: width 0.1s linear; }
+
+  /* মূল অ্যাপের ডিজাইন */
+  .header { text-align: center; font-size: 19px; font-weight: bold; color: #1a3c6e; margin-bottom: 10px; }
+  .controls { background: #fff; padding: 12px; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); display: flex; flex-direction: column; gap: 8px; }
+  .row, .btn-group { display: flex; gap: 8px; }
+  select, input, textarea, button { padding: 10px; font-size: 15px; border-radius: 8px; border: 1px solid #ccc; }
+  input, textarea { width: 100%; box-sizing: border-box; font-weight: bold; }
+  textarea { resize: none; height: 68px; font-family: sans-serif; border: 2px solid #93c5fd; }
+  button { flex: 1; background: #1a56db; color: #fff; border: none; font-weight: bold; }
+  button.fast { background: #7c3aed; }
+  button.secondary { background: #059669; }
+  button.reset { background: #dc2626; }
+  .notebook-wrap { position: relative; margin-top: 12px; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+  .watermark {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-30deg);
+    font-size: 46px; font-weight: 900; letter-spacing: 3px; color: rgba(11, 61, 145, 0.09);
+    pointer-events: none; user-select: none; z-index: 1; white-space: nowrap;
+  }
+  .notebook {
+    position: relative; z-index: 2; background-color: #fffdf7;
+    background-image: linear-gradient(#cce0ff 1px, transparent 1px);
+    background-size: 100% 34px; border-left: 3px solid #ff8080;
+    padding: 15px 12px 35px 20px; min-height: 360px;
+    font-family: monospace; font-size: 17px; font-weight: bold;
+    color: #0b3d91; line-height: 34px; overflow-x: auto; white-space: pre-wrap;
+  }
+  canvas { display: block; margin: 8px auto; background: rgba(255,255,255,0.75); border: 1px dashed #60a5fa; border-radius: 8px; }
+  .step-line { animation: writeIn 0.25s forwards; }
+  @keyframes writeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+  .explain { margin-top: 8px; padding: 8px 10px; background: #fef3c7; border-radius: 8px; font-size: 14px; color: #92400e; font-weight: bold; }
+
+#paper, .notebook, .paper, #notebook, .khata, #khata {
+  text-align: center !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+}
+#paper *, .notebook *, .paper *, #notebook *, .khata *, #khata * {
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+#themeBar { display:flex; gap:6px; align-items:center; justify-content:space-between; margin:8px 0; }
+.t-btn { flex:1; padding:6px 4px; border-radius:20px; border:1px solid #cbd5e1; font-size:12px; font-weight:bold; cursor:pointer; text-align:center; }
 </style>
+
 </head>
 <body>
 
-
+<div id="splash">
+  <img src="logo.png" alt="Logo">
+  <div class="hack-title">[ SYSTEM BOOT : ]</div>
+  <div id="hackLog"></div>
+  <div class="bar-wrap"><div id="barFill"></div></div>
 </div>
 
 <div class="header">🌐 হাতে কলমে ম্যাথ (Online AI)</div>
@@ -57,7 +109,33 @@
 <div class="explain" id="explainBox">অনলাইন AI মোডে যেকোনো প্রশ্ন লিখে 'সমাধান করুন' চাপুন।</div>
 <div class="notebook-wrap">
   <div class="watermark"></div>
-  <div class="notebook" id="paper"></div>
+  
+<div id="themeBar">
+  <div class="t-btn" onclick="setPaper('#ffffff','#1e293b')" style="background:#ffffff;color:#1e293b;">📄 সাদা</div>
+  <div class="t-btn" onclick="setPaper('#fef9c3','#1e293b')" style="background:#fef9c3;color:#854d0e;">📒 হলুদ</div>
+  <div class="t-btn" onclick="setPaper('#e0f2fe','#0f172a')" style="background:#e0f2fe;color:#075985;">📘 নীল</div>
+  <div class="t-btn" onclick="setPaper('#1e293b','#f8fafc')" style="background:#1e293b;color:#f8fafc;">⬛ বোর্ড</div>
+  <input type="color" onchange="setPaper(this.value,'#1e293b')" style="width:30px;height:28px;padding:0;border:none;background:none;cursor:pointer;">
+</div>
+<script>
+function getPaperEl() {
+  return document.querySelector('#paper, .notebook, .paper, #notebook, .khata, #khata') || document.body.lastElementChild;
+}
+function setPaper(bg, fg) {
+  const p = getPaperEl();
+  if(!p) return;
+  p.style.setProperty('background-color', bg, 'important');
+  p.style.setProperty('color', fg, 'important');
+  localStorage.setItem('paperBg', bg);
+  localStorage.setItem('paperFg', fg);
+}
+window.addEventListener('DOMContentLoaded', () => {
+  const bg = localStorage.getItem('paperBg');
+  const fg = localStorage.getItem('paperFg');
+  if(bg) setPaper(bg, fg || '#1e293b');
+});
+</script>
+<div class="notebook" id="paper"></div>
 </div>
 <script>
   (function runHackerSplash() {
@@ -87,9 +165,13 @@
       pct += 1;
       barEl.style.width = Math.min(pct, 100) + "%";
     }, 95);
-    
+    setTimeout(() => {
+      clearInterval(codeTimer);
+      clearInterval(barTimer);
+      document.getElementById('splash').style.display = 'none';
+    }, 10000);
   })();
 </script>
-<script src="app.js?v=1253"></script>
+<script src="app.js"></script>
 </body>
 </html>
