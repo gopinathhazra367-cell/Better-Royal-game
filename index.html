@@ -49,61 +49,101 @@
   #paper *, .notebook *, .paper *, #notebook *, .khata *, #khata *, div[id*="paper"] *, div[id*="out"] * {
     text-align: center !important; margin-left: auto !important; margin-right: auto !important; width: 100%;
   }
-  @keyframes pulseLogo {
-    0%   { transform: scale(0.85); }
-    50%  { transform: scale(1.12); }
-    100% { transform: scale(0.85); }
-  }
-  #splash {
-    position: fixed; inset: 0; background: #0f172a; z-index: 99999;
-    display: flex; align-items: center; justify-content: center;
-  }
-  #splash img {
-    width: 170px; height: 170px; border-radius: 36px; object-fit: cover;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5); animation: pulseLogo 1.8s ease-in-out infinite;
-  }
+  
+
+@keyframes pulseLogo {
+  0%   { transform: scale(0.90); }
+  50%  { transform: scale(1.08); }
+  100% { transform: scale(0.90); }
+}
+@keyframes floatSym {
+  0%   { transform: translateY(0px) rotate(0deg); opacity: 0.25; }
+  50%  { transform: translateY(-10px) rotate(8deg); opacity: 0.55; }
+  100% { transform: translateY(0px) rotate(0deg); opacity: 0.25; }
+}
+#splash {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background-color: #ffffff;
+  background-image: repeating-linear-gradient(transparent, transparent 29px, #cbd5e1 30px);
+  border-left: 5px solid #f87171;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: opacity 0.5s ease;
+}
+#splash .logo-wrap {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+#splash img {
+  width: 155px;
+  height: 155px;
+  border-radius: 34px;
+  object-fit: cover;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+  border: 4px solid #ffffff;
+  animation: pulseLogo 2s ease-in-out infinite;
+}
+#splash h2 {
+  margin: 18px 0 4px 0;
+  font-size: 24px;
+  color: #1e293b;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+#splash p {
+  margin: 0;
+  font-size: 14px;
+  color: #475569;
+  font-weight: bold;
+}
+.math-sym {
+  position: absolute;
+  font-family: monospace;
+  font-weight: bold;
+  color: #3b82f6;
+  user-select: none;
+  animation: floatSym 3.5s ease-in-out infinite;
+}
 </style>
+
 </head>
 <body>
 <div id="splash">
-  <img src="icon.png" alt="Logo">
+  <span class="math-sym" style="top:8%; left:14%; font-size:32px; animation-delay:0s;">+</span>
+  <span class="math-sym" style="top:10%; left:48%; font-size:30px; color:#8b5cf6; animation-delay:0.6s;">÷</span>
+  <span class="math-sym" style="top:9%; right:14%; font-size:32px; color:#10b981; animation-delay:1.2s;">×</span>
+  <span class="math-sym" style="top:44%; left:10%; font-size:34px; color:#f59e0b; animation-delay:0.4s;">−</span>
+  <span class="math-sym" style="top:44%; right:10%; font-size:34px; color:#ec4899; animation-delay:1s;">=</span>
+  <span class="math-sym" style="bottom:10%; left:15%; font-size:28px; color:#06b6d4; animation-delay:0.8s;">%</span>
+  <span class="math-sym" style="bottom:9%; left:48%; font-size:30px; color:#6366f1; animation-delay:1.4s;">√</span>
+  <span class="math-sym" style="bottom:10%; right:15%; font-size:30px; color:#f43f5e; animation-delay:0.2s;">π</span>
+
+  <div class="logo-wrap">
+    <img src="icon.png" alt="Logo">
+    <h2>হাতে কলমে ম্যাথ</h2>
+    <p>ধাপে ধাপে অঙ্ক সমাধান</p>
+  </div>
 </div>
 <script>
 setTimeout(function() {
   var s = document.getElementById('splash');
-  if (s) s.style.display = 'none';
+  if (s) {
+    s.style.opacity = '0';
+    setTimeout(function() { s.style.display = 'none'; }, 500);
+  }
 }, 10000);
 </script>
 
 
-
-</div>
-
-<div class="header">🌐 হাতে কলমে ম্যাথ (Online AI)</div>
-<div class="controls">
-  <select id="mode" onchange="updateInputs()">
-  <option value="add">➕ যোগ করুন</option>
-  <option value="sub">➖ বিয়োগ করুন</option>
-  <option value="mul">✖️ গুণ করুন</option>
-  <option value="div">➗ ভাগ করুন</option>
-</select>
-
-  <div id="aiBox">
-    <textarea id="aiQuery" placeholder="যেকোনো অঙ্ক বা প্রশ্ন এখানে লিখুন..."></textarea>
-    
-  </div>
-
-  <div class="row" id="numBox" style="display:none;">
-    <input type="number" id="num1" value="3">
-    <input type="number" id="num2" value="4">
-  </div>
-
-  <div class="btn-group">
-    <button class="fast" onclick="solveAction()">⚡ সমাধান করুন</button>
-    <button class="secondary" onclick="nextStep()">⏭ ১ ধাপ</button>
-    <button class="reset" onclick="resetBoard()">🔄</button>
-  </div>
-</div>
 <div class="explain" id="explainBox">অনলাইন AI মোডে যেকোনো প্রশ্ন লিখে 'সমাধান করুন' চাপুন।</div>
 <div class="notebook-wrap">
   <div class="watermark"></div>
