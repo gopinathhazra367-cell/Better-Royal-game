@@ -73,8 +73,66 @@ function genOffline(mode, n1, n2) {
     let s = r.toString().padStart(dec+1, '0'), ans = dec > 0 ? s.slice(0,-dec)+'.'+s.slice(-dec) : s;
     return [{ text: `  ${toBn(n1)}\n${mode==='add'?'+':'-'} ${toBn(n2)}\n-------\n  ${toBn(ans)}`, msg: `উত্তর = ${toBn(ans)}` }];
   }
-  if (mode === 'mul') return [{ text: `  ${toBn(n1)}\n× ${toBn(n2)}\n-------\n  ${toBn(+(a*b).toFixed(4))}`, msg: "গুণ সম্পন্ন" }];
-  if (mode === 'div') return [{ text: `${toBn(n2)} ) ${toBn(n1)} ( ${toBn(+(a/b).toFixed(4))}`, msg: "ভাগ সম্পন্ন" }];
+  if (mode === 'mul') {
+    let steps = [{ text: `  ${toBn(n1)}\n× ${toBn(n2)}\n--------`, msg: "গুণ শুরু" }];
+    let s2 = String(Math.floor(Math.abs(b)));
+    let partials = [];
+    for (let i = s2.length - 1; i >= 0; i--) {
+      let d = parseInt(s2[i]);
+      let p = Math.round(Math.abs(a) * d * 10000) / 10000;
+      let shift = s2.length - 1 - i;
+      let line = toBn(p) + (shift > 0 ? "×".repeat(shift) : "");
+      partials.push(line);
+      steps.push({ text: "  " + line, msg: `${toBn(d)} দিয়ে গুণ` });
+    }
+    if (partials.length > 1) {
+      steps.push({ text: "--------\n  " + toBn(+(a*b).toFixed(4)), msg: "সবগুলো যোগ করে গুণফল" });
+    } else {
+      steps[steps.length - 1].msg = "গুণ সম্পন্ন";
+    }
+    return steps;
+  }
+  if (mode === 'div') {
+    if (b === 0) return [{ text: "শূন্য দিয়ে ভাগ করা যায় না!", msg: "ভুল সংখ্যা" }];
+    let dividend = Math.abs(a), divisor = Math.abs(b);
+    let qStr = "", rem = 0, started = false, decAdded = false;
+    let sDiv = String(dividend);
+    let steps = [{ text: `${toBn(divisor)} ) ${toBn(dividend)} (`, msg: "ভাগ শুরু" }];
+    let idx = 0, decCount = 0;
+    while (idx < sDiv.length || (rem !== 0 && decCount < 3)) {
+      let ch = "";
+      if (idx < sDiv.length) {
+        ch = sDiv[idx++];
+        if (ch === ".") {
+          if (!started) { qStr += "0"; started = true; }
+          qStr += "."; decAdded = true;
+          continue;
+        }
+      } else {
+        if (!decAdded) {
+          if (!started) { qStr += "0"; started = true; }
+          qStr += "."; decAdded = true;
+        }
+        ch = "0"; decCount++;
+      }
+      rem = rem * 10 + parseInt(ch);
+      if (rem < divisor && !started) continue;
+      started = true;
+      let qDigit = Math.floor(rem / divisor);
+      let prod = qDigit * divisor;
+      let newRem = rem - prod;
+      qStr += qDigit;
+      steps[0].text = `${toBn(divisor)} ) ${toBn(dividend)} ( ${toBn(qStr)}`;
+      let pad = " ".repeat(String(divisor).length + 3);
+      steps.push({
+        text: `${pad}${toBn(rem)}\n${pad}-${toBn(prod)}\n${pad}-----\n${pad}${toBn(newRem)}`,
+        msg: `${toBn(rem)}-এর মধ্যে ${toBn(divisor)} যায় ${toBn(qDigit)} বার (ভাগফল: ${toBn(qStr)})`
+      });
+      rem = newRem;
+    }
+    steps.push({ text: `চূড়ান্ত ভাগফল = ${toBn(qStr)}${rem > 0 ? ", অবশিষ্ট = " + toBn(rem) : ""}`, msg: "ভাগ সম্পন্ন" });
+    return steps;
+  }
   return [];
 }
 
