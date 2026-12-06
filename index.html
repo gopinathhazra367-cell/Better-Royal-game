@@ -62,6 +62,25 @@
 <div id="splash">
   <img src="logo.png" alt="Logo">
   <div class="hack-title">[ SYSTEM BOOT : GOPINATH ]</div>
+<div id="calcPad" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0;background:#e2e8f0;padding:8px;border-radius:10px;">
+  <button onclick="pressKey('7')" class="kbtn">7</button>
+  <button onclick="pressKey('8')" class="kbtn">8</button>
+  <button onclick="pressKey('9')" class="kbtn">9</button>
+  <button onclick="pressKey('DEL')" style="background:#f59e0b;color:#fff;font-weight:bold;border:none;border-radius:8px;padding:12px;font-size:18px;">⌫</button>
+  <button onclick="pressKey('4')" class="kbtn">4</button>
+  <button onclick="pressKey('5')" class="kbtn">5</button>
+  <button onclick="pressKey('6')" class="kbtn">6</button>
+  <button onclick="pressKey('CLR')" style="background:#ef4444;color:#fff;font-weight:bold;border:none;border-radius:8px;padding:12px;font-size:18px;">C</button>
+  <button onclick="pressKey('1')" class="kbtn">1</button>
+  <button onclick="pressKey('2')" class="kbtn">2</button>
+  <button onclick="pressKey('3')" class="kbtn">3</button>
+  <button onclick="activeInput=(activeInput.id==='num1'?document.getElementById('num2'):document.getElementById('num1'));activeInput.focus();" style="background:#3b82f6;color:#fff;font-weight:bold;border:none;border-radius:8px;padding:12px;font-size:16px;">⇄ ঘর</button>
+  <button onclick="pressKey('0')" class="kbtn" style="grid-column:span 2;">0</button>
+  <button onclick="pressKey('.')" class="kbtn">.</button>
+  <button onclick="solveAction()" style="background:#10b981;color:#fff;font-weight:bold;border:none;border-radius:8px;padding:12px;font-size:18px;">=</button>
+</div>
+<style>.kbtn{background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:12px;font-size:18px;font-weight:bold;cursor:pointer;}.kbtn:active{background:#cbd5e1;}</style>
+
   <div id="hackLog"></div>
   <div class="bar-wrap"><div id="barFill"></div></div>
 </div>
@@ -81,8 +100,8 @@
   </div>
 
   <div class="row" id="numBox" style="display:none;">
-    <input type="number" id="num1" value="3">
-    <input type="number" id="num2" value="4">
+    <input type="number" id="num1" readonly onclick="activeInput=this" value="3">
+    <input type="number" id="num2" readonly onclick="activeInput=this" value="4">
   </div>
 
   <div class="btn-group">
@@ -131,6 +150,6 @@
     }, 10000);
   })();
 </script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

@@ -1,3 +1,13 @@
+
+let activeInput = null;
+window.addEventListener('DOMContentLoaded', () => { activeInput = document.getElementById('num1'); });
+function pressKey(k) {
+  if (!activeInput) activeInput = document.getElementById('num1');
+  if (k === 'CLR') { activeInput.value = ''; return; }
+  if (k === 'DEL') { activeInput.value = activeInput.value.slice(0, -1); return; }
+  if (k === '.' && activeInput.value.includes('.')) return;
+  activeInput.value += k;
+}
 let stepsData = [], currentStepIdx = 0;
 window.onload = () => {
   const savedKey = localStorage.getItem('gemini_key');
